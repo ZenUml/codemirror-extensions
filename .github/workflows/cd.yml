@@ -20,18 +20,18 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v6
         with:
           version: 8
           run_install: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '26'
           registry-url: 'https://registry.npmjs.org/'
           cache: 'pnpm'
 
@@ -43,6 +43,10 @@ jobs:
 
       - name: Test
         run: pnpm test
+        env:
+          # Node 25+ defines its own localStorage global, which is undefined without
+          # --localstorage-file and stops Vitest from exposing happy-dom's version.
+          NODE_OPTIONS: --no-experimental-webstorage
 
       - name: Build
         run: pnpm build
@@ -56,20 +60,20 @@ jobs:
     if: github.ref == 'refs/heads/main'
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v6
         with:
           version: 8
           run_install: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '26'
           registry-url: 'https://registry.npmjs.org/'
           cache: 'pnpm'
 
